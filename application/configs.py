@@ -6,7 +6,7 @@ basedir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 class Config(object):
     # Flask config
-    SECRET_KEY = '^753*&FdFS#4D'
+    SECRET_KEY = os.urandom(32)
     SQLALCHEMY_RECORD_QUERIES = True
     SQLALCHEMY_TRACK_MODIFICATIONS = True
 
@@ -24,14 +24,15 @@ class Config(object):
 
 class DevelopmentConfig(Config):
     DEBUG = True
-    SQLALCHEMY_DATABASE_URI = 'sqlite:///' + os.path.join(basedir, 'todo.sqlite')  # NOQA
+    SQLALCHEMY_DATABASE_URI = 'sqlite:///' + os.path.join(basedir, 'lab.sqlite')  # NOQA
 
 
 class ProductionConfig(Config):
-    SQLALCHEMY_DATABASE_URI = 'sqlite:///' + os.path.join(basedir, 'todo.sqlite')  # NOQA
+    SQLALCHEMY_DATABASE_URI = 'sqlite:///' + os.path.join(basedir, 'lab.sqlite')  # NOQA
 
 config = {
     'default': DevelopmentConfig,
     'development': DevelopmentConfig,
     'production': ProductionConfig,
 }
+
